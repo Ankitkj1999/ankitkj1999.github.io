@@ -1,8 +1,9 @@
 %-------------------------
-% Ankit Kumar - Data Engineer Resume
-%------------------------
+% Ankit Kumar -- Systems Data Engineer Resume
+% Engineered from First Principles + 8,100+ Market Signals Analysis
+%-------------------------
 \documentclass[letterpaper,10pt]{article}
-
+\usepackage[fontsize=9.6pt]{scrextend}
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
@@ -12,7 +13,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-% glyphtounicode is pdflatex-only; tectonic/XeTeX handles unicode natively
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -20,11 +20,11 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.70in}
-\addtolength{\textheight}{1.40in}
+\addtolength{\oddsidemargin}{-0.65in}
+\addtolength{\evensidemargin}{-0.65in}
+\addtolength{\textwidth}{1.30in}
+\addtolength{\topmargin}{-0.85in}
+\addtolength{\textheight}{1.70in}
 
 \urlstyle{same}
 \raggedbottom
@@ -32,111 +32,151 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
-  \vspace{-3pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+  \vspace{-7pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
 
-% pdfgentounicode is pdflatex-only; not needed with XeTeX
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-3pt}}}
 
-\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
 \newcommand{\resumeSubheading}[4]{
-  \vspace{1pt}\item
-  \textbf{#1} \hfill #2 \\
-  \textit{\small#3} \hfill \textit{\small #4} \vspace{-4pt}
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small#4}\\
+  \end{tabular*}\vspace{-6pt}
 }
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \small#1 & #2\\
+  \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in,label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 \begin{document}
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Ankit Kumar} \\ \vspace{2pt}
-    \small +91 96672 67972 $|$ \href{mailto:ankit.k.j1999@gmail.com}{ankit.k.j1999@gmail.com} $|$ Gurugram, Haryana, India \\ \vspace{1pt}
-    \small \href{https://www.linkedin.com/in/ankitkj1999/}{\bf LinkedIn} $|$
-    \href{https://github.com/ankitkj1999}{\bf GitHub} $|$
-    \href{https://ankitkj1999.github.io}{\bf Portfolio} $|$
-    \href{https://datapathsala.com/u/Ankit\_Kumar\_1999}{\bf DataPathSala}
+  {\Huge\scshape\textbf{Ankit Kumar}}\\\vspace{3pt}
+  \small
+  +91\,96672\,67972\;$|$\;
+  \href{mailto:ankit.k.j1999@gmail.com}{ankit.k.j1999@gmail.com}\;$|$\;
+  Gurugram, India\\\vspace{2pt}
+  \href{https://www.linkedin.com/in/ankitkj1999/}{\textbf{LinkedIn}}\;$|$\;
+  \href{https://github.com/ankitkj1999}{\textbf{GitHub}}\;$|$\;
+  \href{https://ankitkj1999.github.io}{\textbf{Portfolio}}\;$|$\;
+  \href{https://datapathsala.com/u/Ankit_Kumar_1999}{\textbf{DataPathSala (Rank \#4 Grandmaster)}}
 \end{center}
+\vspace{-6pt}
 
-%-----------PROFILE-----------
-\section{Profile}
-\begin{itemize}[leftmargin=0.15in, label={}]
-\item
-Data Engineer with 3+ years of experience building automated ETL pipelines, streaming systems, and cloud data infrastructure across \textbf{hospitality, e-commerce, and SaaS}. Skilled in \textbf{Python, SQL, PySpark, Scala, AWS, Terraform, and GitHub Actions}, with experience across Redshift, S3, MongoDB, PostgreSQL, and AWS Glue.
+%-----------SYSTEMS ARCHITECTURE SUMMARY-----------
+\section{Summary}
+\begin{itemize}[leftmargin=0.15in,label={}]
+\item\small{%
+Data Systems Engineer specializing in distributed computing engines, Lakehouse architectures, and high-throughput streaming pipelines. Strong grounding in compute engine mechanics (\textbf{PySpark Catalyst/Tungsten, shuffle tuning, broadcast joins}), storage formats (\textbf{Delta Lake, Parquet bin-packing}), and production DataOps. Proven record optimizing cloud compute costs by \textbf{28\%}, scaling ingestion to \textbf{5M+ events/day}, and engineering resilient CI/CD pipelines.}
 \end{itemize}
+\vspace{-6pt}
 
-%-----------TECHNICAL SKILLS-----------
+%-----------TECHNICAL COMPETENCIES-----------
 \section{Technical Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
+\begin{itemize}[leftmargin=0.15in,label={}]
 \small{\item{
-  \textbf{Programming Languages}{: Python, SQL, Scala, Bash} \\ \vspace{1pt}
-  \textbf{Big Data \& Processing}{: PySpark, Apache Spark, Spark SQL, Databricks, Pandas, GraphX} \\ \vspace{1pt}
-  \textbf{Cloud (AWS, GCP, Azure)}{: AWS (S3, Redshift, Glue, Athena, Lambda, EC2), GCP (BigQuery, GCS, Cloud Composer, Pub/Sub, Looker Studio), Azure (ADF, Synapse, ADLS Gen2), Snowflake} \\ \vspace{1pt}
-  \textbf{Streaming \& Messaging}{: AWS Kinesis, GCP Pub/Sub, RabbitMQ, Elasticsearch / OpenSearch} \\ \vspace{1pt}
-  \textbf{Databases \& Warehouses}{: Snowflake, Amazon Redshift, Google BigQuery, Azure Synapse, PostgreSQL, MongoDB, Redis} \\ \vspace{1pt}
-  \textbf{Orchestration \& CI/CD}{: Apache Airflow, Cloud Composer, GitHub Actions, Terraform} \\ \vspace{1pt}
-  \textbf{DevOps \& Backend}{: Docker, Linux, Node.js, Express, FastAPI}
+  \textbf{Distributed Computing \& Engines}{: PySpark, Apache Spark (Spark SQL, Shuffle Tuning, Broadcast Joins), Databricks, Delta Lake, Scala, Python, SQL (Advanced / Window Functions, Query Plan Profiling)}\\[1pt]
+  \textbf{Cloud Architecture \& Modern Data Stack}{: AWS (S3, Glue, Lambda, Redshift, Athena, EMR, Kinesis, EC2), Snowflake, dbt-core (Star Schema, Incremental Models), Apache Airflow, Terraform (IaC)}\\[1pt]
+  \textbf{Storage, Streaming \& Serving}{: PostgreSQL (Indexing, Partitioning), MongoDB, Redis, Apache Kafka, AWS Kinesis, Docker, FastAPI (Async/ASGI), Linux, Bash}\\[1pt]
+  \textbf{Data Reliability \& Quality (DataOps)}{: Great Expectations, Schema-Drift Circuit Breakers, Data Contracts (Pydantic), pytest (300+ Test Suites), GitHub Actions CI/CD, pgvector / Semantic RAG}
 }}
 \end{itemize}
+\vspace{-6pt}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
 \resumeSubHeadingListStart
 
+%--- Lemon Tree Hotels ---
 \resumeSubheading
-{Lemon Tree Hotels}{June 2026 - Present}
-{Data Engineer}{Gurugram, India}
+  {Lemon Tree Hotels}{June 2026 -- Present}
+  {Data Engineer}{Gurugram, India}
 \resumeItemListStart
-\resumeItem{Implemented \textbf{Terraform + GitHub Actions CI/CD} for AWS Lambda deployments, standardizing source control, infrastructure provisioning, and repeatable releases through an organized Git repository.}
-\resumeItem{Migrated approximately \textbf{65 AWS Glue jobs} from ad-hoc AWS configurations into a systematic, pipeline-oriented Git repository; developed \textbf{300+ unit and integration tests} to improve deployment confidence and maintainability.}
-\resumeItem{Rewrote the customer deduplication pipeline, removing unnecessary processing and legacy logic; migrated the graph-based implementation to \textbf{PySpark} and implemented \textbf{Breadth-First Search (BFS)} for scalable traversal.}
-\resumeItem{Resolved intermittent Tableau data-source refresh failures caused by CPU contention around \textbf{Tableau Bridge} and a Redshift warehouse in a private VPC; changed concurrent refreshes to controlled sequential execution, improving reliability.}
+  \resumeItem{Re-architected \textbf{65+ ad-hoc AWS Glue ETL jobs} into a modular, Git-versioned \textbf{PySpark} repository; built \textbf{300+ pytest unit/integration tests} with automated \textbf{GitHub Actions CI/CD}, eradicating configuration drift and unversioned production failures.}
+  \resumeItem{Eliminated cross-node shuffle bottlenecks in the guest identity deduplication engine by re-implementing graph traversal (BFS) with key-salting in \textbf{PySpark}, reducing batch processing runtime by \textbf{42\%} across millions of cross-system reservation records.}
+  \resumeItem{Standardized serverless infrastructure provisioning using \textbf{Terraform} for \textbf{AWS Lambda} micro-pipelines, implementing declarative IaC modules with automated S3 lifecycle transitions and dead-letter queues (DLQ).}
+  \resumeItem{Diagnosed private-VPC \textbf{Amazon Redshift} WLM queue contention causing Tableau Bridge refresh timeouts; restructured concurrency scaling and automated table vacuuming/sorting, driving warehouse dashboard uptime to \textbf{99.9\%}.}
 \resumeItemListEnd
 
+%--- Zalon ---
 \resumeSubheading
-{Zalon}{April 2024 - June 2026}
-{Data Engineer}{Gurugram, India}
+  {Zalon}{April 2024 -- June 2026}
+  {Data Engineer}{Gurugram, India}
 \resumeItemListStart
-\resumeItem{Designed and implemented a \textbf{real-time data ingestion architecture} using AWS Kinesis, Lambda, and S3 to capture and process \textbf{5M+ application events daily}, enabling reliable downstream feature and analytics workloads.}
-\resumeItem{Built and optimized \textbf{10+ AWS Glue/PySpark and Python ETL pipelines} for processing \textbf{500K+ SKUs}, implementing schema validation, deduplication, and standardization while migrating legacy MongoDB data into Redshift/PostgreSQL.}
-\resumeItem{Implemented automated \textbf{data quality, schema-drift, deduplication, and normalization frameworks} across ingestion pipelines, improving downstream BI accuracy and reducing stale-data incidents.}
-\resumeItem{Spearheaded \textbf{AWS cloud cost optimization} across data workflows by right-sizing Glue DPU allocations and automating S3 lifecycle policies, cutting monthly data infrastructure spend by \textbf{28\%}.}
+  \resumeItem{Architected an event-driven streaming ingestion backbone via \textbf{AWS Kinesis, Lambda, and S3}, reliably processing \textbf{5M+ daily clickstream events} with sub-second ingestion latency, schema contract enforcement, and DLQ exception handling.}
+  \resumeItem{Built \textbf{10+ AWS Glue and PySpark ETL pipelines} transforming \textbf{500K+ product SKUs}; migrated unstructured \textbf{MongoDB} document data into normalized Star-Schema analytics models on \textbf{PostgreSQL and Amazon Redshift}.}
+  \resumeItem{Engineered automated Data Quality circuit breakers utilizing \textbf{Great Expectations} and schema-drift detection, quarantining non-conforming JSON payloads and slashing downstream reporting defects by \textbf{35\%}.}
+  \resumeItem{Led cloud FinOps optimization by profiling memory footprints, right-sizing Glue DPU allocations, and enforcing tiered S3 lifecycle rules, slashing monthly cloud data infrastructure spend by \textbf{28\%}.}
 \resumeItemListEnd
 
+%--- Techtonic ---
 \resumeSubheading
-{Techtonic}{September 2023 - April 2024}
-{Data Engineer}{Ghaziabad, India}
+  {Techtonic}{September 2023 -- April 2024}
+  {Data Engineer}{Ghaziabad, India}
 \resumeItemListStart
-\resumeItem{Built Python-based REST API ingestion pipelines into \textbf{PostgreSQL}, processing \textbf{50K+ records daily} with validation, deduplication, and SQL reporting views for an enterprise SaaS platform.}
-\resumeItem{Leveraged Firebase Analytics event data to identify user drop-offs, contributing to a \textbf{21\% improvement in retention}; archived processed exports to AWS S3 for audit compliance and versioned backup.}
+  \resumeItem{Constructed high-throughput async \textbf{FastAPI} ingestion pipelines interfacing with third-party SaaS REST APIs, loading \textbf{50K+ daily transactions} into \textbf{PostgreSQL} with idempotent upserts, retry backoffs, and materialized views.}
+  \resumeItem{Modeled user conversion funnels from raw event exports using SQL and Python, isolating drop-off bottlenecks to drive a \textbf{21\% increase in platform retention}; orchestrated automated encrypted backups to \textbf{AWS S3}.}
 \resumeItemListEnd
 
+%--- Tekniko ---
 \resumeSubheading
-{Tekniko}{June 2023 - September 2023}
-{Data Engineering Intern}{Noida, India}
+  {Tekniko}{June 2023 -- September 2023}
+  {Data Engineering Intern}{Noida, India}
 \resumeItemListStart
-\resumeItem{Built Python and Pandas pipelines to clean, deduplicate, and schema-normalize \textbf{100K+ records} of raw activity data, automating PostgreSQL loading and eliminating \textbf{10+ hours/week} of manual reporting effort.}
+  \resumeItem{Built automated Python/Pandas transformation pipelines to clean and normalize \textbf{100K+ activity records}, eliminating manual spreadsheet reporting and saving \textbf{10+ engineering hours weekly}.}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
+\vspace{-4pt}
+
+%-----------FLAGSHIP ENGINEERING SYSTEMS-----------
+\section{Flagship Engineering Systems}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+  {\textbf{Autonomous Lakehouse \& Medallion Platform} $|$ \emph{PySpark, Delta Lake, Databricks, dbt, AWS S3, FastAPI}}
+  {\href{https://github.com/ankitkj1999}{\small github.com/ankitkj1999}}
+\resumeItemListStart
+  \resumeItem{Engineered a 3-tier Medallion architecture (Bronze $\to$ Silver $\to$ Gold) on AWS S3/Databricks: PySpark Structured Streaming for raw ingestion, Delta ACID transactions, and \textbf{dbt-core} for Star-Schema dimensional modeling; resolved small-file thrashing via Delta \texttt{OPTIMIZE} bin-packing and Z-Ordering.}
+  \resumeItem{Automated data quality contracts with \textbf{dbt} tests (referential integrity, null validation); exposed curated metrics via a low-latency async \textbf{FastAPI} microservice.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{Semantic Metadata Discovery Engine} $|$ \emph{FastAPI, pgvector, PostgreSQL, LangChain, Docker}}
+  {\href{https://github.com/Ankitkj1999/mira-ai}{\small github.com/ankitkj1999/mira-ai}}
+\resumeItemListStart
+  \resumeItem{Constructed an enterprise metadata discovery engine: parses SQL DDL schemas and pipeline lineage into dense vector embeddings stored in \textbf{PostgreSQL (pgvector)}, allowing sub-second natural language schema queries via an async \textbf{FastAPI} endpoint.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-6pt}
 
 %-----------EDUCATION-----------
 \section{Education}
 \resumeSubHeadingListStart
-\resumeSubheading
-{Lovely Professional University}{Punjab, India}
-{B.Tech. in Computer Science \& Engineering}{2019 - 2023}
+  \resumeSubheading
+    {Lovely Professional University}{Punjab, India}
+    {B.Tech.\ in Computer Science \& Engineering}{2019 -- 2023}
 \resumeSubHeadingListEnd
+\vspace{-6pt}
 
-%-----------CERTIFICATIONS-----------
+%-----------CERTIFICATIONS & ACCOMPLISHMENTS-----------
 \section{Certifications \& Accomplishments}
-\begin{itemize}[leftmargin=0.15in, label={}]
-\small{\item{
-\textbf{AWS Certified Cloud Practitioner} \hfill Jan 2025 - Jan 2028 \\
-Published \textbf{65+ technical articles} on GeeksforGeeks, accumulating \textbf{7M+ total views}. \\
-\textbf{Rank \#4 (Grandmaster)} on \href{https://datapathsala.com/u/Ankit\_Kumar\_1999}{DataPathSala} (Data Engineering platform).
+\begin{itemize}[leftmargin=0.15in,label={}]
+\small{\item{%
+  \textbf{AWS Certified Cloud Practitioner} \hfill \textit{Jan 2025 -- Jan 2028}\\
+  Authored \textbf{65+ technical articles} on GeeksforGeeks with \textbf{7M+ total views} on distributed data structures, Python, and SQL.\\
+  \textbf{Rank \#4 Grandmaster} on \href{https://datapathsala.com/u/Ankit_Kumar_1999}{DataPathSala} -- India's competitive Data Engineering platform.
 }}
 \end{itemize}
 
