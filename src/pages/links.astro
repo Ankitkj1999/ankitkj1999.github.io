@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icons from '@/components/Icons.astro';
+import portraitImg from '@/assets/portrait.jpg';
+import { SITE, LINKS, type LinkItem } from '@/data/site';
+
+const groupOrder: LinkItem['group'][] = [
+  'Hiring & Core',
+  'Code & Data',
+  'Writing & Practice',
+  'Direct & Social',
+];
+
+const grouped = groupOrder.map((group) => ({
+  group,
+  items: LINKS.filter((l) => l.group === group),
+}));
+---
+
+<BaseLayout
+  title={`Links — ${SITE.name} | ${SITE.role}`}
+  description="All official links for Ankit Kumar (Data Engineer): Resume, LinkedIn, GitHub, Apache Iceberg contributions, DataPathSala, GeeksforGeeks, and contact."
+  canonical={`${SITE.url}/links.html`}
+>
+  <section class="pt-28 sm:pt-32 pb-16">
+    <div class="max-w-2xl mx-auto px-5 sm:px-6 space-y-10">
+      <!-- Integrated profile header -->
+      <div class="text-center space-y-4">
+        <div class="relative w-24 h-24 mx-auto rounded-full p-0.5 bg-gradient-to-br from-[var(--accent)]/70 via-white/15 to-[var(--warm)]/40 shadow-[0_12px_36px_-12px_rgba(52,211,153,0.45)]">
+          <Image
+            src={portraitImg}
+            alt="Ankit Kumar"
+            width={192}
+            height={192}
+            format="webp"
+            quality={90}
+            loading="eager"
+            class="w-full h-full rounded-full object-cover object-top bg-[#080a0d]"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] status-dot" aria-hidden="true"></span>
+            <span>{SITE.role} · {SITE.location}</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+            {SITE.name}
+          </h1>
+          <p class="text-sm text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
+            {SITE.tagline} · Merged contributor to <span class="text-[var(--text)]">apache/iceberg-python</span>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icons name="portfolio" class="w-3.5 h-3.5" />
+            <span>Back to Full Portfolio</span>
+          </a>
+          <button
+            id="share-links-page"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors cursor-pointer"
+          >
+            <Icons name="share" class="w-3.5 h-3.5" />
+            <span class="share-page-label">Share this page</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grouped links (zero opacity delay, instant paint, mobile-friendly copy buttons) -->
+      <div class="space-y-8">
+        {grouped.map(({ group, items }) => (
+          <div class="space-y-3">
+            <h2 class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-subtle)] pl-1">
+              {group}
+            </h2>
+            <div class="grid grid-cols-1 gap-2.5">
+              {items.map((link) => (
+                <div
+                  class:list={[
+                    'surface-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 group',
+                    link.primary && 'border-[var(--accent-border)]/70',
+                  ]}
+                >
+                  <a
+                    href={link.url}
+                    target={link.url.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={link.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    class="flex items-center gap-3.5 flex-1 min-w-0"
+                  >
+                    <span
+                      class:list={[
+                        'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors',
+                        link.primary
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                          : 'bg-[var(--bg-elevated)] border-[var(--border)] text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:border-[var(--accent-border)]',
+                      ]}
+                    >
+                      <Icons name={link.icon} class="w-4 h-4" />
+                    </span>
+
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span class="font-display font-semibold text-[15px] text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                          {link.name}
+                        </span>
+                        <span class="font-mono text-[11px] text-[var(--text-subtle)] truncate">
+                          {link.handle}
+                        </span>
+                      </div>
+                      <p class="text-[12.5px] text-[var(--text-muted)] truncate">
+                        {link.description}
+                      </p>
+                    </div>
+                  </a>
+
+                  <!-- Always-visible mobile-friendly copy button -->
+                  <button
+                    type="button"
+                    data-copy-url={link.url.startsWith('mailto:') ? SITE.email : link.url}
+                    aria-label={`Copy ${link.name} link`}
+                    class="link-copy-btn w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-[var(--border)] text-[var(--text-subtle)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] transition-colors cursor-pointer"
+                  >
+                    <span class="icon-copy inline-flex"><Icons name="copy" class="w-3.5 h-3.5" /></span>
+                    <span class="icon-check hidden text-[var(--accent)]"><Icons name="check" class="w-3.5 h-3.5" /></span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initLinksPage() {
+    document.querySelectorAll<HTMLButtonElement>('.link-copy-btn').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copyUrl;
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          const copyIcon = btn.querySelector('.icon-copy');
+          const checkIcon = btn.querySelector('.icon-check');
+          copyIcon?.classList.add('hidden');
+          checkIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('inline-flex');
+          setTimeout(() => {
+            copyIcon?.classList.remove('hidden');
+            checkIcon?.classList.add('hidden');
+            checkIcon?.classList.remove('inline-flex');
+          }, 1600);
+        } catch {
+          window.prompt('Copy link:', val);
+        }
+      });
+    });
+
+    const shareBtn = document.getElementById('share-links-page');
+    if (shareBtn && !shareBtn.dataset.bound) {
+      shareBtn.dataset.bound = 'true';
+      shareBtn.addEventListener('click', async () => {
+        const url = window.location.href;
+        const label = shareBtn.querySelector('.share-page-label');
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Ankit Kumar — Data Engineer Links', url });
+            return;
+          } catch {
+            // Fall through to clipboard
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          if (label) {
+            label.textContent = 'URL Copied!';
+            setTimeout(() => {
+              label.textContent = 'Share this page';
+            }, 1800);
+          }
+        } catch {
+          window.prompt('Copy URL:', url);
+        }
+      });
+    }
+  }
+
+  initLinksPage();
+  document.addEventListener('astro:after-swap', initLinksPage);
+</script>

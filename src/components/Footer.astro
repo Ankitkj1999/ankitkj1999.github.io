@@ -1,0 +1,37 @@
+---
+import Icons from './Icons.astro';
+import { SITE } from '@/data/site';
+---
+
+<footer class="border-t border-[var(--border)] mt-20">
+  <div class="max-w-5xl mx-auto px-5 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <div class="space-y-1.5">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+        <span class="font-display font-semibold text-sm text-[var(--text)]">{SITE.name}</span>
+        <span class="font-mono text-[11px] text-[var(--text-subtle)]">· {SITE.role}</span>
+      </div>
+      <p class="text-xs text-[var(--text-subtle)]">
+        {SITE.location} · Built with Astro &amp; Tailwind CSS.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
+      <a href="/links.html" class="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1">
+        All Links <Icons name="arrow-up-right" class="w-3.5 h-3.5" />
+      </a>
+      <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">
+        Resume PDF
+      </a>
+      <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">
+        GitHub
+      </a>
+      <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">
+        LinkedIn
+      </a>
+      <a href={`mailto:${SITE.email}`} class="hover:text-[var(--accent)] transition-colors">
+        Email
+      </a>
+    </div>
+  </div>
+</footer>

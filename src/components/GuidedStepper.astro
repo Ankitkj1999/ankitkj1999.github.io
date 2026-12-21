@@ -1,0 +1,97 @@
+---
+import Icons from './Icons.astro';
+import { TOUR_STEPS } from '@/data/site';
+---
+
+<div
+  id="guided-stepper"
+  class="fixed bottom-4 right-4 z-40 hidden sm:flex items-center gap-1.5 glass-pill rounded-full pl-3.5 pr-1.5 py-1.5 shadow-[0_16px_44px_-14px_rgba(0,0,0,0.65)] transition-all duration-300 opacity-0 translate-y-3 pointer-events-none"
+  aria-label="Guided section tour"
+>
+  <span id="stepper-count" class="font-mono text-[11px] tabular text-[var(--text-subtle)]">
+    01 / 0{TOUR_STEPS.length}
+  </span>
+  <span class="h-3 w-px bg-[var(--border-strong)] mx-1" aria-hidden="true"></span>
+  <button
+    id="stepper-next"
+    type="button"
+    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
+  >
+    <span id="stepper-label">Next: Systems</span>
+    <Icons name="arrow-right" class="w-3.5 h-3.5" />
+  </button>
+</div>
+
+<script define:vars={{ steps: TOUR_STEPS }}>
+  function initStepper() {
+    const root = document.getElementById('guided-stepper');
+    const countEl = document.getElementById('stepper-count');
+    const labelEl = document.getElementById('stepper-label');
+    const nextBtn = document.getElementById('stepper-next');
+    if (!root || !countEl || !labelEl || !nextBtn) return;
+
+    const sectionEls = steps
+      .map((s) => document.getElementById(s.id))
+      .filter((el) => Boolean(el));
+    if (sectionEls.length === 0) return;
+
+    let activeIdx = 0;
+
+    function updateUI(idx) {
+      activeIdx = idx;
+      const cur = String(idx + 1).padStart(2, '0');
+      const total = String(steps.length).padStart(2, '0');
+      countEl.textContent = `${cur} / ${total}`;
+      if (idx < steps.length - 1) {
+        labelEl.textContent = `Next: ${steps[idx + 1].label}`;
+      } else {
+        labelEl.textContent = 'Back to top';
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          const found = steps.findIndex((s) => s.id === id);
+          if (found !== -1) updateUI(found);
+        }
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sectionEls.forEach((el) => observer.observe(el));
+
+    function syncVisibility() {
+      const el = document.getElementById('guided-stepper');
+      if (!el) return;
+      const show = window.scrollY > 120;
+      el.classList.toggle('opacity-0', !show);
+      el.classList.toggle('translate-y-3', !show);
+      el.classList.toggle('pointer-events-none', !show);
+    }
+
+    if (!window.__guidedStepperScrollBound) {
+      window.__guidedStepperScrollBound = true;
+      window.addEventListener('scroll', syncVisibility, { passive: true });
+    }
+    syncVisibility();
+
+    if (!nextBtn.dataset.bound) {
+      nextBtn.dataset.bound = 'true';
+      nextBtn.addEventListener('click', () => {
+        const nextIdx = activeIdx < steps.length - 1 ? activeIdx + 1 : 0;
+        const target = document.getElementById(steps[nextIdx].id);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    updateUI(0);
+  }
+
+  initStepper();
+  document.addEventListener('astro:after-swap', initStepper);
+</script>

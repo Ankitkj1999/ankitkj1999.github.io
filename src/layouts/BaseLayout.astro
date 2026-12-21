@@ -1,0 +1,147 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/data/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = SITE.metaDescription,
+  canonical = new URL(Astro.url.pathname, SITE.url).href,
+} = Astro.props;
+
+const ogImage = `${SITE.url}/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.role,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gurugram',
+    addressCountry: 'IN',
+  },
+  sameAs: [
+    SITE.linkedinUrl,
+    SITE.githubUrl,
+    'https://www.geeksforgeeks.org/profile/ankit_kumar_?tab=articles',
+    'https://datapathsala.com/u/Ankit_Kumar_1999',
+    'https://ankitkj1999.hashnode.dev/',
+  ],
+  knowsAbout: [
+    'Data Engineering',
+    'ETL Pipelines',
+    'PySpark',
+    'Apache Iceberg',
+    'AWS Glue',
+    'Amazon Redshift',
+    'AWS Kinesis',
+    'Terraform',
+    'Apache Airflow',
+    'SQL',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#080a0d" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Flash-free theme initialization -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+      document.addEventListener('astro:before-swap', (ev) => {
+        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        ev.newDocument.documentElement.setAttribute('data-theme', theme);
+      });
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body class="relative min-h-screen antialiased">
+    <!-- Ambient atmospheric backdrop -->
+    <div class="pointer-events-none fixed inset-0 -z-20 ambient-glow" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 -z-10 ambient-grid opacity-80" aria-hidden="true"></div>
+
+    <Nav currentPath={Astro.url.pathname} />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      function initReveal() {
+        const nodes = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+        );
+        nodes.forEach((n) => obs.observe(n));
+      }
+
+      initReveal();
+      document.addEventListener('astro:after-swap', initReveal);
+    </script>
+  </body>
+</html>

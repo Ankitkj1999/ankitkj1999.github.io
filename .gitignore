@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# OS & editor
+.DS_Store
+.vscode/
+.kilo/
+
+# Env & logs
+.env
+.env.*
+npm-debug.log*
+*.log

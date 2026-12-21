@@ -1,0 +1,833 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icons from '@/components/Icons.astro';
+import SystemDiagram from '@/components/SystemDiagram.astro';
+import GuidedStepper from '@/components/GuidedStepper.astro';
+import portraitImg from '@/assets/portrait.jpg';
+import {
+  SITE,
+  PROOF_METRICS,
+  STACK_MARQUEE,
+  FLAGSHIP_SYSTEMS,
+  OSS_CONTRIBUTIONS,
+  EXPERIENCE,
+  EDUCATION,
+  SKILL_GROUPS,
+  CERTIFICATIONS,
+  WRITING_HIGHLIGHTS,
+  OTHER_BUILDS,
+} from '@/data/site';
+
+const mergedCount = OSS_CONTRIBUTIONS.filter((c) => c.status === 'merged').length;
+const openCount = OSS_CONTRIBUTIONS.filter((c) => c.status === 'open').length;
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.role} | ETL Pipelines, Streaming & Lakehouse`}>
+  <!-- HERO -->
+  <section id="hero" class="relative pt-28 sm:pt-32 pb-14 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left copy -->
+        <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11.5px] font-mono tracking-wide border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] status-dot" aria-hidden="true"></span>
+            <span>{SITE.availability} · {SITE.location}</span>
+          </div>
+
+          <h1 class="font-display text-[clamp(2.5rem,5.4vw,4.15rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[var(--text)]">
+            I build data pipelines that stay{' '}
+            <span class="font-serif italic font-normal text-[1.12em] text-[var(--warm)] tracking-[-0.01em]">
+              reliable
+            </span>{' '}
+            at scale.
+          </h1>
+
+          <p class="text-[15.5px] sm:text-base leading-relaxed text-[var(--text-muted)] max-w-xl">
+            <strong class="font-medium text-[var(--text)]">Ankit Kumar</strong> — Data Engineer with{' '}
+            <span class="tabular text-[var(--text)]">3.5 years</span> shipping real-time AWS streaming,
+            tested PySpark &amp; Glue ETL platforms, and upstream fixes to{' '}
+            <a
+              href="https://github.com/apache/iceberg-python/pulls?q=author%3AAnkitkj1999"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--accent)] underline decoration-[var(--accent-border)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors"
+            >Apache Iceberg Python</a>.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={SITE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-110 transition-all shadow-[0_8px_28px_-10px_rgba(52,211,153,0.6)]"
+            >
+              <Icons name="download" class="w-4 h-4" />
+              <span>Download Resume</span>
+            </a>
+
+            <a
+              href="#systems"
+              class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+            >
+              <span>Explore Guided Tour</span>
+              <Icons name="arrow-right" class="w-4 h-4" />
+            </a>
+          </div>
+
+          <!-- Compact social row -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-[var(--text-subtle)]">
+            <a
+              href={SITE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors"
+            >
+              <Icons name="github" class="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={SITE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors"
+            >
+              <Icons name="linkedin" class="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors"
+            >
+              <Icons name="mail" class="w-3.5 h-3.5" />
+              <span>{SITE.email}</span>
+            </a>
+            <a
+              href="/links.html"
+              class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline underline-offset-4 transition-colors"
+            >
+              <span>All Links</span>
+              <Icons name="arrow-up-right" class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Right portrait (blends into obsidian dark bg; cleanly framed in light mode) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+          <div class="portrait-stage relative w-full max-w-[300px] sm:max-w-[350px] lg:max-w-[390px] aspect-square">
+            <!-- Subtle emerald studio rim light behind shoulders -->
+            <div
+              class="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle_at_58%_42%,rgba(52,211,153,0.18),transparent_62%)] -z-10 blur-2xl"
+              aria-hidden="true"
+            ></div>
+
+            <Image
+              src={portraitImg}
+              alt="Ankit Kumar speaking on stage"
+              width={460}
+              height={460}
+              format="webp"
+              quality={88}
+              loading="eager"
+              fetchpriority="high"
+              class="portrait-img w-full h-full object-cover object-top select-none"
+            />
+            <div class="portrait-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 h-28" aria-hidden="true"></div>
+
+            <!-- Subtle floating credential badge -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 glass-pill rounded-full px-3 py-1.5 flex items-center gap-2 whitespace-nowrap shadow-lg">
+              <Icons name="git-merge" class="w-3.5 h-3.5 text-[var(--accent)]" />
+              <span class="font-mono text-[11px] text-[var(--text)]">
+                apache/iceberg-python · <span class="text-[var(--accent)]">2 merged</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proof metrics strip -->
+      <div class="mt-12 sm:mt-14 pt-8 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-4">
+        {PROOF_METRICS.map((m) => (
+          <div class="space-y-1">
+            <div
+              class:list={[
+                'font-display text-2xl sm:text-[26px] font-semibold tracking-tight tabular leading-none',
+                m.highlight ? 'text-[var(--accent)]' : 'text-[var(--text)]',
+              ]}
+            >
+              {m.value}
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-subtle)]">
+              {m.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Subtle tech stack marquee -->
+    <div class="marquee-wrap mt-10 border-y border-[var(--border)] py-3 overflow-hidden" aria-label="Core technologies">
+      <div class="marquee-track flex items-center gap-8 text-[12px] font-mono uppercase tracking-[0.12em] text-[var(--text-subtle)]">
+        {[...STACK_MARQUEE, ...STACK_MARQUEE].map((item) => (
+          <span class="inline-flex items-center gap-8 whitespace-nowrap">
+            <span>{item}</span>
+            <span class="w-1 h-1 rounded-full bg-[var(--accent)]/50" aria-hidden="true"></span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / FLAGSHIP SYSTEMS -->
+  <section id="systems" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="reveal max-w-2xl mb-12 space-y-3">
+        <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
+          01 / Flagship Systems
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+          Three systems that define my engineering work.
+        </h2>
+        <p class="text-[15px] text-[var(--text-muted)] leading-relaxed">
+          Less buzzword soup — real production bottlenecks, the architectures built to solve them, and measured outcomes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        {FLAGSHIP_SYSTEMS.map((sys) => (
+          <article class="reveal surface-card rounded-2xl p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span
+                    class:list={[
+                      'font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border',
+                      sys.accent === 'amber'
+                        ? 'text-[var(--warm)] bg-[var(--warm-soft)] border-[var(--warm-border)]'
+                        : 'text-[var(--accent)] bg-[var(--accent-soft)] border-[var(--accent-border)]',
+                    ]}
+                  >
+                    {sys.index}
+                  </span>
+                  <span class="font-mono text-[11.5px] text-[var(--text-muted)]">{sys.company}</span>
+                  <span class="text-[var(--text-subtle)]">·</span>
+                  <span class="font-mono text-[11.5px] text-[var(--text-subtle)] tabular">{sys.period}</span>
+                </div>
+
+                <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[var(--text)]">
+                  {sys.title}
+                </h3>
+                <p class="text-[14.5px] leading-relaxed text-[var(--text-muted)]">
+                  {sys.summary}
+                </p>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border)] text-[13px]">
+                  <div>
+                    <dt class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--text-subtle)] mb-1">
+                      Challenge
+                    </dt>
+                    <dd class="text-[var(--text-muted)] leading-relaxed">{sys.problem}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--text-subtle)] mb-1">
+                      Approach
+                    </dt>
+                    <dd class="text-[var(--text-muted)] leading-relaxed">{sys.solution}</dd>
+                  </div>
+                </dl>
+
+                <p class="font-mono text-[11.5px] text-[var(--accent)] pt-1">
+                  ↗ {sys.impact}
+                </p>
+              </div>
+
+              <div class="lg:col-span-5 space-y-4">
+                <div class="rounded-xl p-3 bg-[var(--bg)]/70 border border-[var(--border)]">
+                  <SystemDiagram variant={sys.diagram} />
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {sys.stack.map((tech) => (
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / OPEN SOURCE -->
+  <section id="opensource" class="py-16 sm:py-24 border-t border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl space-y-3">
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
+            02 / Upstream Open Source
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+            Contributing to the data stack I run on.
+          </h2>
+          <p class="text-[15px] text-[var(--text-muted)] leading-relaxed">
+            Verified upstream pull requests across Apache Iceberg, dbt, and Ibis — with status clearly labeled.
+          </p>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="inline-flex items-center p-1 rounded-full glass-pill shrink-0 self-start sm:self-auto" role="tablist" aria-label="Filter open source pull requests">
+          <button type="button" data-oss-filter="all" class="oss-tab px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-[var(--accent-soft)] text-[var(--accent)]">
+            All ({OSS_CONTRIBUTIONS.length})
+          </button>
+          <button type="button" data-oss-filter="merged" class="oss-tab px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)]">
+            Merged ({mergedCount})
+          </button>
+          <button type="button" data-oss-filter="open" class="oss-tab px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)]">
+            Open ({openCount})
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal surface-card rounded-2xl overflow-hidden divide-y divide-[var(--border)]">
+        {OSS_CONTRIBUTIONS.map((pr) => (
+          <a
+            href={pr.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-oss-status={pr.status}
+            class="oss-row group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 hover:bg-white/[0.03] transition-colors"
+          >
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class:list={[
+                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wide border',
+                    pr.status === 'merged'
+                      ? 'text-[var(--accent)] bg-[var(--accent-soft)] border-[var(--accent-border)]'
+                      : 'text-[var(--warm)] bg-[var(--warm-soft)] border-[var(--warm-border)]',
+                  ]}
+                >
+                  <Icons name={pr.status === 'merged' ? 'git-merge' : 'git-pr'} class="w-3 h-3" />
+                  {pr.status}
+                </span>
+                <span class="font-mono text-xs font-medium text-[var(--text)]">{pr.repo}</span>
+                <span class="font-mono text-xs text-[var(--text-subtle)] tabular">#{pr.number}</span>
+                <span class="hidden sm:inline font-mono text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-subtle)]">
+                  {pr.area}
+                </span>
+              </div>
+              <p class="text-[14px] text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                {pr.title}
+              </p>
+              <p class="text-[12.5px] text-[var(--text-subtle)] leading-snug">
+                {pr.summary}
+              </p>
+            </div>
+            <span class="shrink-0 self-start sm:self-center text-[var(--text-subtle)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+              <Icons name="arrow-up-right" class="w-4 h-4" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <a
+          href={`${SITE.githubUrl}?tab=overview`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+        >
+          <span>View full activity on GitHub</span>
+          <Icons name="arrow-up-right" class="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / EXPERIENCE & STACK -->
+  <section id="experience" class="py-16 sm:py-24 border-t border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="reveal max-w-2xl mb-12 space-y-3">
+        <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
+          03 / Experience &amp; Stack
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+          Shipping production pipelines across hospitality, commerce &amp; SaaS.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- Timeline -->
+        <div class="lg:col-span-7 space-y-8">
+          {EXPERIENCE.map((exp, idx) => (
+            <div class="reveal relative pl-6 border-l border-[var(--border-strong)]">
+              <span
+                class:list={[
+                  'absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg)]',
+                  idx === 0 ? 'bg-[var(--accent)]' : 'bg-[var(--text-subtle)]',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display text-lg font-semibold text-[var(--text)]">
+                  {exp.role}{' '}
+                  <span class="text-[var(--text-subtle)] font-normal">@</span>{' '}
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[var(--accent)] hover:underline underline-offset-4"
+                    >
+                      {exp.company}
+                    </a>
+                  ) : (
+                    <span class="text-[var(--accent)]">{exp.company}</span>
+                  )}
+                </h3>
+                <span class="font-mono text-[11.5px] text-[var(--text-subtle)] tabular">
+                  {exp.period}
+                </span>
+              </div>
+              <p class="font-mono text-[11px] text-[var(--text-subtle)] mb-3">{exp.location}</p>
+              <ul class="space-y-2 text-[14px] leading-relaxed text-[var(--text-muted)]">
+                {exp.highlights.map((bullet) => (
+                  <li class="flex gap-2.5">
+                    <span class="text-[var(--accent)] mt-1.5 w-1 h-1 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                {exp.stack.map((tech) => (
+                  <span class="font-mono text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-subtle)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <!-- Education -->
+          <div class="reveal pt-4 border-t border-[var(--border)] flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--text-subtle)] mb-1">
+                Education
+              </p>
+              <p class="font-display font-semibold text-[15px] text-[var(--text)]">{EDUCATION.degree}</p>
+              <p class="text-[13.5px] text-[var(--text-muted)]">
+                {EDUCATION.school} · {EDUCATION.location}
+              </p>
+            </div>
+            <span class="font-mono text-[11.5px] text-[var(--text-subtle)] tabular">{EDUCATION.period}</span>
+          </div>
+        </div>
+
+        <!-- Certifications & Technical Skills -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="reveal surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2">
+              <Icons name="award" class="w-4 h-4 text-[var(--warm)]" />
+              <h3 class="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[var(--text)]">
+                Certifications
+              </h3>
+            </div>
+            <ul class="space-y-3">
+              {CERTIFICATIONS.map((cert) => (
+                <li class="p-3 rounded-xl bg-[var(--bg)]/60 border border-[var(--border)]">
+                  <p class="text-[13.5px] font-medium text-[var(--text)] leading-snug">{cert.name}</p>
+                  <p class="font-mono text-[11px] text-[var(--text-subtle)] mt-1 tabular">
+                    {cert.issuer} · {cert.validity}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="reveal surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[var(--text)]">
+              Technical Stack
+            </h3>
+            <div class="space-y-4">
+              {SKILL_GROUPS.map((group) => (
+                <div>
+                  <p class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-subtle)] mb-2">
+                    {group.label}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <span class="text-[12px] px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)]">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / WRITING & OTHER BUILDS -->
+  <section id="writing" class="py-16 sm:py-24 border-t border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="reveal max-w-2xl mb-10 space-y-3">
+        <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
+          04 / Writing &amp; Other Builds
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+          Writing in public, plus products shipped along the way.
+        </h2>
+      </div>
+
+      <!-- Writing & Problem Solving spotlight -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        {WRITING_HIGHLIGHTS.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 group"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+                  {item.platform}
+                </span>
+                <span class="font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
+                  {item.badge}
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                {item.title}
+              </h3>
+              <p class="text-[13.5px] text-[var(--text-muted)] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+              <span class="font-mono text-[11px] text-[var(--text-subtle)] tabular">{item.stat}</span>
+              <Icons name="arrow-up-right" class="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[var(--accent)] transition-colors" />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Earlier Full-Stack & Mobile Builds -->
+      <div class="reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="font-display text-xl font-semibold text-[var(--text)]">Selected Earlier &amp; Side Builds</h3>
+          <p class="text-[13.5px] text-[var(--text-subtle)]">
+            Full-stack, mobile, and CLI apps shipped before focusing full-time on data infrastructure.
+          </p>
+        </div>
+        <button
+          id="toggle-builds"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors self-start sm:self-auto cursor-pointer"
+        >
+          <span>Show all ({OTHER_BUILDS.length})</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {OTHER_BUILDS.map((build) => (
+          <a
+            href={build.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-build-extra={build.featured ? 'false' : 'true'}
+            class:list={[
+              'build-card surface-card rounded-xl p-5 flex flex-col justify-between gap-4 group',
+              !build.featured && 'hidden',
+            ]}
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+                  {build.category}
+                </span>
+                {build.metric && (
+                  <span class="font-mono text-[10.5px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--warm)] tabular">
+                    {build.metric}
+                  </span>
+                )}
+              </div>
+              <h4 class="font-display text-[15.5px] font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                {build.name}
+              </h4>
+              <p class="text-[13px] text-[var(--text-muted)] leading-relaxed">
+                {build.description}
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+              <span class="font-mono text-[10.5px] text-[var(--text-subtle)] truncate">
+                {build.stack.slice(0, 3).join(' · ')}
+              </span>
+              <span class="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] shrink-0">
+                {build.linkLabel} <Icons name="arrow-up-right" class="w-3 h-3" />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / CONTACT -->
+  <section id="contact" class="py-16 sm:py-24 border-t border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="reveal lg:col-span-5 space-y-6">
+          <div class="space-y-3">
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
+              05 / Contact
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text)]">
+              Hiring for Data Engineering? Let&rsquo;s talk.
+            </h2>
+            <p class="text-[15px] text-[var(--text-muted)] leading-relaxed">
+              Happy to discuss full-time Data Engineer roles, streaming/lakehouse problems, or open-source collaborations.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- One-click copy email card -->
+            <div class="surface-card rounded-xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  <Icons name="mail" class="w-4 h-4" />
+                </span>
+                <div class="min-w-0">
+                  <p class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">Email</p>
+                  <a href={`mailto:${SITE.email}`} class="text-[13.5px] font-medium text-[var(--text)] hover:text-[var(--accent)] truncate block transition-colors">
+                    {SITE.email}
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy={SITE.email}
+                class="copy-btn shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-mono border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors cursor-pointer"
+                aria-label="Copy email address"
+              >
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="surface-card rounded-xl p-4 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-muted)] flex items-center justify-center shrink-0">
+                <Icons name="map-pin" class="w-4 h-4" />
+              </span>
+              <div>
+                <p class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">Location</p>
+                <p class="text-[13.5px] font-medium text-[var(--text)]">{SITE.location}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a
+                href={SITE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors"
+              >
+                <Icons name="linkedin" class="w-3.5 h-3.5" /> LinkedIn
+              </a>
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors"
+              >
+                <Icons name="github" class="w-3.5 h-3.5" /> GitHub
+              </a>
+              <a
+                href="/links.html"
+                class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:brightness-110 transition-all"
+              >
+                All Links <Icons name="arrow-up-right" class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Google Apps Script Form -->
+        <div class="reveal lg:col-span-7">
+          <form
+            id="contact-form"
+            action={SITE.contactFormEndpoint}
+            method="post"
+            class="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="name" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+                  Full Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jane Doe"
+                  class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border-strong)] text-[var(--text)] placeholder:text-[var(--text-subtle)]/60 focus:outline-none focus:border-[var(--accent)] transition-colors"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="email" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+                  Work Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="jane@company.com"
+                  class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border-strong)] text-[var(--text)] placeholder:text-[var(--text-subtle)]/60 focus:outline-none focus:border-[var(--accent)] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="message" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-subtle)]">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tell me about the role, team, or problem you're working on..."
+                class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[var(--bg)] border border-[var(--border-strong)] text-[var(--text)] placeholder:text-[var(--text-subtle)]/60 focus:outline-none focus:border-[var(--accent)] transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button
+                type="submit"
+                id="contact-submit"
+                class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-110 disabled:opacity-60 transition-all cursor-pointer"
+              >
+                <Icons name="send" class="w-4 h-4" />
+                <span>Send message</span>
+              </button>
+              <p id="form-status" class="text-xs font-mono text-[var(--text-subtle)]" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <GuidedStepper />
+</BaseLayout>
+
+<script>
+  function initHomeInteractions() {
+    // 1. Open Source filter pills
+    const ossTabs = document.querySelectorAll<HTMLButtonElement>('.oss-tab');
+    const ossRows = document.querySelectorAll<HTMLElement>('.oss-row');
+    ossTabs.forEach((tab) => {
+      if (tab.dataset.bound) return;
+      tab.dataset.bound = 'true';
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.ossFilter || 'all';
+        ossTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('bg-[var(--accent-soft)]', active);
+          t.classList.toggle('text-[var(--accent)]', active);
+          t.classList.toggle('text-[var(--text-muted)]', !active);
+        });
+        ossRows.forEach((row) => {
+          const status = row.dataset.ossStatus;
+          row.classList.toggle('hidden', filter !== 'all' && status !== filter);
+        });
+      });
+    });
+
+    // 2. Toggle all builds
+    const toggleBtn = document.getElementById('toggle-builds');
+    if (toggleBtn && !toggleBtn.dataset.bound) {
+      toggleBtn.dataset.bound = 'true';
+      let expanded = false;
+      const total = document.querySelectorAll('.build-card').length;
+      toggleBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        document.querySelectorAll<HTMLElement>('[data-build-extra="true"]').forEach((card) => {
+          card.classList.toggle('hidden', !expanded);
+        });
+        toggleBtn.innerHTML = expanded ? '<span>Show featured</span>' : `<span>Show all (${total})</span>`;
+      });
+    }
+
+    // 3. Copy buttons
+    document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copy;
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          const label = btn.querySelector('.copy-label');
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = 'Copied!';
+            btn.classList.add('text-[var(--accent)]', 'border-[var(--accent-border)]');
+            setTimeout(() => {
+              label.textContent = orig;
+              btn.classList.remove('text-[var(--accent)]', 'border-[var(--accent-border)]');
+            }, 1800);
+          }
+        } catch {
+          window.prompt('Copy this email:', val);
+        }
+      });
+    });
+
+    // 4. Contact form (Google Apps Script)
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('form-status');
+    if (form && submitBtn && statusEl && !form.dataset.bound) {
+      form.dataset.bound = 'true';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        statusEl.textContent = 'Sending...';
+        statusEl.className = 'text-xs font-mono text-[var(--text-muted)]';
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+          });
+          const data = await res.json();
+          if (data.success) {
+            statusEl.textContent = 'Message sent — thanks for reaching out!';
+            statusEl.className = 'text-xs font-mono text-[var(--accent)]';
+            form.reset();
+          } else {
+            statusEl.textContent = `Error: ${data.error || 'Could not send message.'}`;
+            statusEl.className = 'text-xs font-mono text-[var(--warm)]';
+          }
+        } catch {
+          statusEl.textContent = 'Could not send right now — please email directly.';
+          statusEl.className = 'text-xs font-mono text-[var(--warm)]';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    }
+  }
+
+  initHomeInteractions();
+  document.addEventListener('astro:after-swap', initHomeInteractions);
+</script>

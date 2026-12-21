@@ -1,0 +1,176 @@
+---
+import Icons from './Icons.astro';
+import { SITE } from '@/data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const isLinks = currentPath.includes('links');
+
+const navItems = [
+  { label: 'Systems', href: isLinks ? '/#systems' : '#systems' },
+  { label: 'Open Source', href: isLinks ? '/#opensource' : '#opensource' },
+  { label: 'Experience', href: isLinks ? '/#experience' : '#experience' },
+  { label: 'Writing', href: isLinks ? '/#writing' : '#writing' },
+  { label: 'Links', href: '/links.html', active: isLinks },
+  { label: 'Contact', href: isLinks ? '/#contact' : '#contact' },
+];
+---
+
+<header class="fixed top-4 inset-x-0 z-50 px-4 pointer-events-none">
+  <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+    <nav
+      aria-label="Primary navigation"
+      class="glass-pill pointer-events-auto w-full rounded-full px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.55)]"
+    >
+      <!-- Brand -->
+      <a
+        href="/"
+        class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        aria-label="Ankit Kumar home"
+      >
+        <span class="w-6 h-6 rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center font-mono text-[11px] font-semibold text-[var(--accent)]">
+          AK
+        </span>
+        <span class="font-display font-semibold text-sm tracking-tight text-[var(--text)]">
+          Ankit
+        </span>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-0.5">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              class:list={[
+                'px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors',
+                item.active
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.05] border border-transparent',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.06] border border-transparent hover:border-[var(--border)] transition-colors cursor-pointer"
+        >
+          <span class="theme-icon-sun inline-flex"><Icons name="sun" class="w-4 h-4" /></span>
+          <span class="theme-icon-moon hidden"><Icons name="moon" class="w-4 h-4" /></span>
+        </button>
+
+        <a
+          href={SITE.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:brightness-110 transition-all"
+        >
+          <Icons name="download" class="w-3.5 h-3.5" />
+          <span>Resume</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="md:hidden w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)] cursor-pointer"
+        >
+          <span class="menu-open inline-flex"><Icons name="menu" class="w-4 h-4" /></span>
+          <span class="menu-close hidden"><Icons name="x" class="w-4 h-4" /></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden pointer-events-auto max-w-5xl mx-auto mt-2 rounded-2xl p-2 bg-[var(--bg-elevated)] border border-[var(--border-strong)] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.75)]"
+  >
+    <ul class="flex flex-col gap-0.5">
+      {navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class:list={[
+              'mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+              item.active
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.05]',
+            ]}
+          >
+            <span>{item.label}</span>
+            <Icons name="arrow-right" class="w-3.5 h-3.5 opacity-60" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  function syncThemeIcons() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    document.querySelectorAll('.theme-icon-sun').forEach((el) => {
+      el.classList.toggle('hidden', isLight);
+      el.classList.toggle('inline-flex', !isLight);
+    });
+    document.querySelectorAll('.theme-icon-moon').forEach((el) => {
+      el.classList.toggle('hidden', !isLight);
+      el.classList.toggle('inline-flex', isLight);
+    });
+  }
+
+  function initNav() {
+    syncThemeIcons();
+
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle && !toggle.dataset.bound) {
+      toggle.dataset.bound = 'true';
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncThemeIcons();
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (menuBtn && menu && !menuBtn.dataset.bound) {
+      menuBtn.dataset.bound = 'true';
+      const setOpen = (open: boolean) => {
+        menu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        const openIcon = menuBtn.querySelector('.menu-open');
+        const closeIcon = menuBtn.querySelector('.menu-close');
+        openIcon?.classList.toggle('hidden', open);
+        openIcon?.classList.toggle('inline-flex', !open);
+        closeIcon?.classList.toggle('hidden', !open);
+        closeIcon?.classList.toggle('inline-flex', open);
+      };
+      menuBtn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
+      menu.querySelectorAll('.mobile-nav-link').forEach((a) => {
+        a.addEventListener('click', () => setOpen(false));
+      });
+    }
+  }
+
+  initNav();
+  document.addEventListener('astro:after-swap', initNav);
+</script>

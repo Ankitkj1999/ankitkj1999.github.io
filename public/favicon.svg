@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ankit Kumar">
+  <rect width="64" height="64" rx="16" fill="#080A0D"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="48" cy="18" r="4" fill="#34D399"/>
+  <path d="M18 45L29 19h4.5L44.5 45h-5.2l-2.3-5.8H25.5L23.2 45H18zm9.2-10.2h8.1l-4-10.4-4.1 10.4z" fill="#F3F5F7"/>
+</svg>
