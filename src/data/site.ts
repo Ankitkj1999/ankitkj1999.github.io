@@ -467,6 +467,17 @@ export const OTHER_BUILDS: ProjectBuild[] = [
     featured: true,
   },
   {
+    name: 'Community Console — 8 Android Apps',
+    category: 'Pet Projects · Play Store',
+    description: 'Weekend side projects on Google Play: LPU Notes (academic study hub) plus 7 multilingual GK quiz apps (English, Tamil, Telugu, Marathi, Malayalam & Bengali).',
+    metric: '8 live apps',
+    stack: ['Flutter', 'Dart', 'Firebase', 'Google Play'],
+    url: 'https://play.google.com/store/apps/developer?id=Community+Console',
+    linkLabel: 'Play Store',
+    featured: true,
+    isPersonal: true,
+  },
+  {
     name: 'GK Sage — AI Learning',
     category: 'Full-Stack · GenAI',
     description: 'AI learning platform that auto-generates courses with rich media, interactive quizzes, flashcards, auth, and payments.',
@@ -474,7 +485,6 @@ export const OTHER_BUILDS: ProjectBuild[] = [
     stack: ['React', 'Node.js', 'MongoDB', 'Docker', 'AWS'],
     url: 'https://gksage.com',
     linkLabel: 'Visit Site',
-    featured: true,
     isPersonal: true,
   },
   {
@@ -636,9 +646,9 @@ export const LINKS: LinkItem[] = [
   },
   {
     name: 'Google Play',
-    handle: 'Maths Tricks App',
-    description: 'Published Android app built with Flutter',
-    url: 'https://play.google.com/store/apps/details?id=com.ankitkumar.maths_tricks_alpha',
+    handle: 'Community Console · 8 apps',
+    description: 'Side-project Android apps: LPU Notes & 7 multilingual GK quiz apps',
+    url: 'https://play.google.com/store/apps/developer?id=Community+Console',
     icon: 'play',
     group: 'Direct & Social',
   },
